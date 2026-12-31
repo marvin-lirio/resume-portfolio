@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="630" viewBox="940 880 540 630" fill="none">
+  <g stroke="#A83243" stroke-linecap="round" stroke-linejoin="round"><path d="M 1324.0 790.1 L 1324.0 910.3 L 1447.6 910.3 L 1447.6 1015.9" stroke-width="1.10" opacity="0.36"/>
+<rect x="1441.6" y="1009.9" width="12" height="12" stroke-width="1" opacity="0.36"/>
+<path d="M 898.0 667.2 L 898.0 749.3 L 1009.0 749.3 L 1009.0 854.3 L 1131.8 854.3 L 1131.8 936.7 L 1233.8 936.7" stroke-width="1.35" opacity="0.34"/>
+<path d="M 1233.8 927.7 l 9 9 -9 9 -9 -9 Z" stroke-width="1" opacity="0.34"/>
+<path d="M 1331.6 1359.8 L 1331.6 1459.7 L 1206.7 1459.7 L 1206.7 1579.7 L 1157.3 1579.7" stroke-width="0.90" opacity="0.36"/>
+<circle cx="1102.4" cy="1271.2" r="12" stroke-width=".8" opacity=".20"/>
+<circle cx="1185.0" cy="1040.0" r="74.0" stroke-width="1" fill="none" opacity="0.33"/>
+<circle cx="1185.0" cy="1040.0" r="46.6" stroke-width="1" fill="none" opacity="0.22" stroke-dasharray="5 10"/>
+<circle cx="1185.0" cy="1040.0" r="5.0" stroke-width="1" fill="#A83243" opacity="0.33"/>
+<circle cx="1111.0" cy="1040.0" r="6.0" stroke-width="1" fill="none" opacity="0.30"/>
+<path d="M 1111.0 1040.0 H 1073.2 V 1040.0" stroke-width="0.85" opacity="0.23"/>
+<circle cx="1237.3" cy="1092.3" r="6.0" stroke-width="1" fill="none" opacity="0.30"/>
+<path d="M 1237.3 1092.3 H 1254.6 V 1125.1" stroke-width="0.85" opacity="0.23"/>
+<circle cx="1185.0" cy="966.0" r="3.0" stroke-width="1" fill="none" opacity="0.30"/>
+<path d="M 1185.0 966.0 H 1185.0 V 939.0" stroke-width="0.85" opacity="0.23"/>
+<circle cx="1132.7" cy="987.7" r="4.0" stroke-width="1" fill="none" opacity="0.30"/>
+<path d="M 1132.7 987.7 H 1115.9 V 966.3" stroke-width="0.85" opacity="0.23"/>
+<circle cx="1259.0" cy="1040.0" r="6.0" stroke-width="1" fill="none" opacity="0.30"/>
+<path d="M 1259.0 1040.0 H 1281.7 V 1040.0" stroke-width="0.85" opacity="0.23"/>
+</g>
+</svg>

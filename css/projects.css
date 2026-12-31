@@ -1,0 +1,143 @@
+/* Projects — static calling cards; only Beyond Work uses a scrolling reel. */
+:root { --logo-light-display: block; --logo-dark-display: none; }
+[data-theme="dark"] { --logo-light-display: none; --logo-dark-display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) { --logo-light-display: none; --logo-dark-display: block; }
+}
+.projects-group { padding-block: var(--section-space); border-top: 1px solid var(--line); }
+.page-intro + .projects-group { padding-top: 26px; }
+.projects-group .section-heading { align-items: center; margin-bottom: 17px; }
+.reel-controls { display: flex; align-items: center; gap: 7px; }
+.reel-control { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); background: var(--surface); font-size: 1.15rem; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.reel-control:disabled { opacity: .5; cursor: default; }
+.reel-pause { font-size: .93rem; }
+@media (hover:hover) and (pointer:fine) { .reel-control:not(:disabled):hover { color: var(--link); border-color: var(--link); } }
+.reel-viewport { overflow-x: auto; overflow-y: hidden; scroll-behavior: auto; overscroll-behavior-inline: contain; }
+.reel-viewport.is-enhanced { scrollbar-width: none; }
+.reel-viewport.is-enhanced::-webkit-scrollbar { display: none; }
+.reel-track { display: flex; align-items: stretch; width: max-content; min-width: 100%; gap: 14px; padding-block: 5px; }
+.reel-card { flex: 0 0 clamp(270px, 32vw, 420px); max-width: calc(100vw - 2 * var(--gutter) - 12px); min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; transition: border-color .2s, background .2s; }
+/* Static project grids. The selected card becomes the full-width first row. */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0,1fr));
+  gap: 14px;
+  overflow-anchor: none;
+}
+.project-card {
+  grid-column: span 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  scroll-margin-top: 6px;
+  transition: border-color .2s;
+}
+.project-summary { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.brand-panel { height: clamp(110px, 11vw, 155px); background: var(--surface-soft); border-bottom: 1px solid var(--line); display: flex; justify-content: center; align-items: center; padding: 23px; min-width: 0; }
+.brand-panel img { width: auto; max-width: 76%; height: auto; max-height: 100%; object-fit: contain; }
+.brand-panel .logo-light { display: var(--logo-light-display); }
+.brand-panel .logo-dark { display: var(--logo-dark-display); }
+.brand-panel .tool-logo { max-height: 88px; width: auto; }
+.brand-panel .project-preview { display: none; }
+.portfolio-brand { font-size: clamp(1.45rem, 3vw, 2.5rem); font-weight: 720; letter-spacing: -.065em; line-height: 1.05; text-align: center; }
+.portfolio-brand span { color: var(--muted-heading); }
+.project-copy { display: flex; flex: 1; flex-direction: column; align-items: stretch; padding: clamp(18px, 2.4vw, 26px); gap: 8px; min-width: 0; }
+.project-copy .label { font-size: .78rem; color: var(--link); }
+.project-copy h3 { font-size: clamp(1.08rem,1.7vw,1.37rem); line-height: 1.25; }
+.project-description { color: var(--muted); font-size: .91rem; line-height: 1.55; margin-bottom: 11px; }
+.project-open {
+  margin-top: auto;
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  padding: 5px 0 0;
+  text-align: left;
+  font-weight: 650;
+  color: var(--link);
+  font-size: .9rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.project-open [data-project-symbol] { font-size: 1.2rem; }
+.project-open:focus-visible { outline-offset: -2px; }
+@media (hover:hover) and (pointer:fine) { .project-card:hover { border-color: var(--link); } .project-open:hover { color: var(--text); } }
+
+/* All details remain readable as full-width cards if JavaScript is disabled. */
+.project-grid:not(.is-enhanced) .project-card,
+.project-grid.has-selection .project-card.is-expanded {
+  grid-column: 1 / -1;
+}
+.project-grid.has-selection .project-card:not(.is-expanded) { grid-column: span 3; }
+.project-card.is-expanded { border-color: var(--brand); }
+.project-card.is-expanded .project-summary,
+.project-grid:not(.is-enhanced) .project-summary {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  flex: none;
+}
+.project-card.is-expanded .brand-panel,
+.project-grid:not(.is-enhanced) .brand-panel {
+  height: auto;
+  min-height: 190px;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+.project-card.is-expanded .brand-panel.has-preview,
+.project-grid:not(.is-enhanced) .brand-panel.has-preview { padding: 0; }
+.project-card.is-expanded .has-preview :is(.logo-light,.logo-dark),
+.project-grid:not(.is-enhanced) .has-preview :is(.logo-light,.logo-dark) { display: none; }
+.project-card.is-expanded .project-preview,
+.project-grid:not(.is-enhanced) .project-preview { display: block; width: 100%; max-width: none; max-height: none; height: auto; object-fit: contain; }
+.project-card.is-expanded .project-copy,
+.project-grid:not(.is-enhanced) .project-copy { justify-content: center; padding: clamp(22px,3vw,36px); gap: 11px; }
+.project-card.is-expanded .project-copy h3 { font-size: clamp(1.36rem,2.5vw,1.95rem); }
+.project-card.is-expanded .project-description { max-width: 62ch; }
+.project-card.is-expanded .project-open { color: var(--text); margin-top: 12px; }
+.project-detail { padding: clamp(20px,3vw,32px); border-top: 1px solid var(--line); }
+.detail-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px 25px; }
+.detail-grid h4 { margin-bottom: 7px; }
+.detail-grid p { color: var(--muted); font-size: .92rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 19px; font-size: .91rem; }
+
+@media (max-width: 760px) {
+  .project-grid { grid-template-columns: minmax(0,1fr); }
+  .project-grid .project-card,
+  .project-grid.has-selection .project-card:not(.is-expanded) { grid-column: 1 / -1; }
+  .project-card.is-expanded .project-summary,
+  .project-grid:not(.is-enhanced) .project-summary { display: flex; flex-direction: column; }
+  .project-card.is-expanded .brand-panel,
+  .project-grid:not(.is-enhanced) .brand-panel { min-height: 145px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .detail-grid { grid-template-columns: 1fr; }
+}
+
+/* V2's editorial, theme-aware interests artwork: image and copy share the card. */
+.interest-card { flex-basis: clamp(300px, 38vw, 540px); position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 3/2; border-radius: 14px; padding: clamp(20px,2.8vw,37px); gap: 18px; }
+.interest-card::before,.interest-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.interest-card::before { background: var(--interest-art) center / cover no-repeat; opacity: .74; }
+.interest-card::after { background: linear-gradient(90deg, var(--surface) 0%, color-mix(in srgb,var(--surface) 88%,transparent) 28%, transparent 80%), linear-gradient(0deg,color-mix(in srgb,var(--surface) 84%,transparent),transparent 50%); }
+.art-build { --interest-art: var(--build-art); }
+.art-auto { --interest-art: var(--automotive-art); }
+.art-fitness { --interest-art: var(--fitness-art); }
+.interest-card h3 { font-size: clamp(1.05rem,2vw,1.55rem); line-height: 1.2; }
+.interest-card p { max-width: 76%; color: var(--muted); font-size: clamp(.8rem,1.2vw,.95rem); line-height: 1.55; }
+@media (max-width:700px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .reel-card { flex-basis: min(82vw, 370px); }
+  .interest-card { min-height: 220px; }
+  .brand-panel { height: 125px; }
+}
+@media (max-width:400px) {
+  .reel-controls { gap: 5px; }
+  .reel-control { min-width: 44px; min-height: 44px; }
+  .interest-card p { max-width: 90%; }
+}
