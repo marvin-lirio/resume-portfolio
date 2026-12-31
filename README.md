@@ -1,82 +1,38 @@
-# Marvin Lirio — Portfolio
+# Marvin Lirio — Resume & Portfolio V3
 
-Personal portfolio and interactive resume showcasing my background in quality engineering, technical compliance, systems delivery, automation, and AI-assisted software development.
+**Phase 1.12 — Code stabilization** — release candidate, pending sanity testing.
 
-**Live site:** https://marvin-lirio.github.io/resume-portfolio/  
-**Repository:** https://github.com/marvin-lirio/resume-portfolio
+Personal professional portfolio, separate from Keizoku Dev. This iteration retains the cream/charcoal/burgundy palette, shared navigation and footer while restoring selective V2 interaction and artwork. Nine independent, non-repeating compositions selected from the original V2 circuit artwork occupy asymmetric page margins and section transitions. The artwork is fixed in scale, follows its section when panels expand, and is faded for each theme. Sticky navigation is retained, with Home, Experience, Projects and Contact independently centered and the existing theme toggle right-aligned on all pages. Very narrow screens reserve the theme target at the right and give the navigation the remaining space. The header wordmark is removed; the home hero and footer retain the personal identity.
 
-## About
+On screens up to 630px, the selected employer and its details form a continuous bordered accordion, without repeating the employer heading or dates. Desktop and no-JavaScript layouts remain unchanged.
 
-This project began as a static HTML resume and has evolved into a responsive, interactive portfolio. It presents my professional experience alongside independent development work and tools built throughout my career.
+## Structure
 
-The site is also a practical development exercise: define requirements, implement functionality, review the result, test interactions, refine the design, and deploy changes. My quality engineering background informs that process.
+- `index.html`: personal snapshot, primary Career history link, secondary Explore projects link and horizontal career highlights.
+- `experience.html`: background, chronological employer selector and integrated skills and tools.
+- `projects.html`: professional tools and solutions first, followed by development work and the Beyond Work reel. Both project groups retain the expandable full-width feature.
+- `css/global.css`: shared theme, page structure, navigation, footer and contact modal.
+- `css/home.css`, `css/experience.css`, `css/projects.css`: page-specific layouts.
+- `js/main.js`: theme preference, sticky-header measurement and native contact dialog.
+- `js/experience.js`: expandable employer selector (one open employer at a time).
+- `js/projects.js`: static project selection and original-order restoration; looping native-scroll carousel for Beyond Work. The reel pauses on hover, keyboard focus, explicit pause and reduced-motion preferences.
+- `assets/projects/` and `assets/v3/`: original project assets, brand marks, themed illustrations, optimized for the web. `assets/v3/ambient/`: distinct, lightweight extracts of the supplied V2 circuit geometry.
+- `CNAME`: marvinlirio.com.
 
-## Technology
+No build system, external scripts, web fonts, tracking script or contact form. If JS is unavailable, all career and project details remain visible, the Beyond Work reel can be scrolled manually, system theme still works and Contact falls back to email.
 
-- HTML5, CSS3, and vanilla JavaScript
-- Git and GitHub for version control
-- GitHub Pages for static hosting
-- AI-assisted development for implementation and iteration
+## Preview and release
 
-The site does not use a frontend JavaScript framework.
+Overlay the archive on `v3-redesign` only. Start a preview:
 
-## Features
-
-- Responsive layouts for desktop, tablet, and mobile
-- Dark/light themes, system preference support, and saved theme selection
-- Interactive career timeline and expandable role details
-- Selected Work decks with animated navigation, selectable rear cards, and expandable project details
-- Dynamic project-card stacking for **2–5 projects per deck**, including progressively fanned rear cards and visible numbered corners
-- Separate decks for **Independent & Contract Development** and **Career-Built Tools & Automation**
-- The current published-content baseline contains **2 independent projects and 3 career-built projects**; additional card counts were tested with temporary placeholders, not published as actual work
-- Custom visual assets and theme-aware artwork
-- Beyond Work carousel, scroll reveals, active navigation indicators, and responsive navigation
-- Keyboard and reduced-motion considerations across interactive components
-- Contact links to email, LinkedIn, and GitHub
-
-## Selected Work — Card Deck Behavior
-
-Each deck displays one face-up project and up to four face-down projects. The remaining cards rotate through the stack as the active project changes. Both decks use distinct, intentionally arranged fan directions.
-
-The card system was tested with **4 independent / 5 career-built** and **5 independent / 4 career-built** configurations. Following visual review and approval, temporary test cards were removed and the original **2 / 3** project counts were restored without reverting the multi-card behavior.
-
-These tests validate the approved desktop layouts; they do not replace a full post-deployment browser and mobile regression pass.
-
-## Project Structure
-
-```text
-resume-portfolio/
-├── index.html       # Site markup and portfolio content
-├── styles.css       # Themes, layout, visual design, and card stacks
-├── app.js           # Interactive behavior and deck navigation
-├── assets/          # Images and other visual assets
-│   └── images/
-└── README.md
+```powershell
+py -m http.server 8000
 ```
 
-The repository should use the top-level files as its authoritative site source. A duplicate `root/` directory is not required for deployment.
+Visit http://localhost:8000/; hard-refresh after replacing files. Keep GitHub Pages publishing from production until desktop and mobile QA is complete. Overlay does not delete legacy V2 files or Git history. The release archive contains only active V3 files and referenced assets. Legacy root app.js, styles.css and unused artwork remain in the original backup; remove them from the V3 branch only after confirming the backup.
 
-## Development Approach
+Check all three pages in light, dark and system modes, including mobile layout, repeat selection/deselection, Beyond Work arrows, pause and swipe, six expandable project cards (promotion, switching and order restoration), and the contact modal. Verify the sticky header does not obscure project controls or keyboard focus, and the circuit accents remain restrained at each viewport width. Confirm Horizonte's status and career metrics before production release. No private resume PDF or phone number is bundled.
 
-AI is used as an implementation and problem-solving tool. I remain responsible for requirements, design direction, review, testing, and acceptance of the final behavior.
+## Stabilization review
 
-1. **Define** — establish requirements and intended behavior.
-2. **Direct** — use AI-assisted development to explore and implement solutions.
-3. **Understand** — inspect the resulting HTML, CSS, and JavaScript.
-4. **Validate** — check functionality, responsive behavior, and edge cases.
-5. **Iterate** — refine issues found during review.
-6. **Ship** — version changes and deploy through GitHub Pages.
-
-**Guiding principle:** *AI accelerates the code. I own the outcome.*
-
-## Local Preview
-
-Clone or download the repository, then open `index.html` in a browser. Keep the `assets/` directory alongside the site files so referenced artwork loads correctly. For a local HTTP preview, run a static development server from the repository directory.
-
-## Deployment & Validation
-
-The site is hosted on GitHub Pages. Before deploying, confirm that the authoritative `index.html`, `styles.css`, `app.js`, and `assets/` directory are included in the commit. After deployment, verify navigation, theme switching, image loading, project-deck rotation and expansion, keyboard interactions, and desktop/mobile layouts.
-
-## Status
-
-Active portfolio project. The current update finalizes the Selected Work multi-card deck behavior while preserving the existing 2-independent / 3-career-built project content.
+All three pages: local references, ID uniqueness, ARIA ID references and external new-tab link protection checked. All three active scripts pass Node syntax checks. Stylesheets pass top-level CSS parsing. Cache versions are aligned. No intentional behavior or visual changes. Browser runtime, external destinations and final sanity testing remain unverified in this pass.

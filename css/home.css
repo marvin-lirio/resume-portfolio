@@ -1,0 +1,51 @@
+/* Home — introduction followed by a quiet horizontal highlights strip. */
+.home-main { display: flex; flex-direction: column; justify-content: center; }
+.splash {
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(30px, 6vw, 90px);
+  padding-block: clamp(46px, 7vw, 96px);
+}
+.location { color: var(--muted); font-size: .86rem; font-weight: 600; margin-bottom: 18px; }
+.intro-name h1 { font-size: clamp(4.3rem, 9.6vw, 8.25rem); line-height: .92; font-weight: 720; letter-spacing: -.075em; }
+.intro-name h1 span { display: block; color: var(--muted-heading); }
+.intro-name h1::after { content: ""; display: block; width: 54px; height: 4px; background: var(--brand); margin-top: 25px; }
+.intro { border-left: 1px solid var(--line); padding-left: clamp(24px, 4vw, 52px); }
+.role { font-size: clamp(1.15rem, 2.1vw, 1.48rem); line-height: 1.35; font-weight: 650; letter-spacing: -.035em; margin-bottom: 16px; }
+.intro-copy { max-width: 58ch; color: var(--muted); font-size: clamp(.97rem, 1.3vw, 1.08rem); }
+.home-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.home-link { display: inline-flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 14px; border: 1px solid var(--line); border-radius: 4px; padding: 10px 17px; font-weight: 650; font-size: .93rem; transition: background .2s, color .2s, border-color .2s; }
+.home-link .icon { width: 17px; height: 17px; color: var(--link); }
+.home-link-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-on); }
+.home-link-primary .icon { color: inherit; }
+@media (hover: hover) {
+  .home-link:hover { border-color: var(--link); color: var(--link); }
+  .home-link-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: var(--brand-on); }
+}
+.career-summary { padding-block: 20px clamp(26px,4vw,52px); border-top: 1px solid var(--line); }
+.metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; }
+.metric { display: flex; align-items: center; gap: clamp(15px,2.7vw,34px); padding: clamp(18px,3vw,36px); min-width: 0; }
+.metric + .metric { border-left: 1px solid var(--line); }
+.metric strong { flex: none; font-size: clamp(2.4rem,4vw,3.8rem); font-weight: 680; letter-spacing: -.065em; line-height: 1; }
+.metric span { font-size: clamp(.87rem,1.25vw,.99rem); line-height: 1.4; color: var(--muted); font-weight: 540; }
+@media (max-width: 900px) {
+  .metric { flex-direction: column; align-items: flex-start; gap: 9px; }
+}
+@media (max-width: 700px) {
+  .splash { grid-template-columns: 1fr; gap: 22px; padding-block: 42px 34px; }
+  .intro-name h1 { font-size: clamp(3.9rem, 13.3vw, 6.5rem); }
+  .intro-name h1 span { display: inline; }
+  .intro-name h1::after { margin-top: 19px; }
+  .intro { border: 0; padding: 0; }
+  .home-links { margin-top: 21px; }
+  .career-summary { padding-top: 18px; }
+}
+@media (max-width: 460px) {
+  .intro-name h1 span { display: block; }
+  .home-link { flex: 1; padding-inline: 12px; font-size: .85rem; gap: 8px; }
+  .metric-grid { grid-template-columns: 1fr; }
+  .metric { flex-direction: row; align-items: center; gap: 18px; padding: 14px 17px; }
+  .metric + .metric { border-left: 0; border-top: 1px solid var(--line); }
+  .metric strong { min-width: 72px; font-size: 2.4rem; }
+}

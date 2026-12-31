@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="450" viewBox="650 1750 820 450" fill="none">
+  <g stroke="#A83243" stroke-linecap="round" stroke-linejoin="round"><path d="M 819.1 1659.5 L 819.1 1713.0 L 924.0 1713.0 L 924.0 1837.2" stroke-width="1.10" opacity="0.29"/>
+<circle cx="924.0" cy="1837.2" r="11" stroke-width="1" opacity="0.29"/><circle cx="924.0" cy="1837.2" r="3" fill="#A83243" stroke="none" opacity="0.29"/>
+<path d="M 550.5 1865.9 L 550.5 1956.4 L 627.2 1956.4 L 627.2 2057.2 L 718.2 2057.2" stroke-width="1.10" opacity="0.46"/>
+<path d="M 627.2 1956.4 h 55.7" stroke-width=".9" opacity="0.37"/>
+<circle cx="682.9" cy="1956.4" r="3" stroke-width="1" opacity="0.46"/>
+<circle cx="718.2" cy="2057.2" r="13" stroke-width="1" opacity="0.46"/>
+<circle cx="936.5" cy="2169.6" r="5" stroke-width=".8" opacity=".20"/>
+<path d="M 1443.1 1769.2 V 1841.2 H 1402.6 V 1946.0 H 1492.5 V 2049.2 H 1452.5 V 2183.6 H 1510.0 V 2293.7" stroke-width="0.85" opacity="0.40"/>
+<circle cx="1402.6" cy="1946.0" r="8.0" stroke-width="1" fill="none" opacity="0.34"/>
+<circle cx="1402.6" cy="1946.0" r="14.0" stroke-width="1" fill="none" opacity="0.20"/>
+<circle cx="1402.6" cy="1841.2" r="5.0" stroke-width="1" fill="none" opacity="0.34"/>
+<circle cx="1452.5" cy="2049.2" r="8.0" stroke-width="1" fill="none" opacity="0.34"/>
+<circle cx="1452.5" cy="2049.2" r="14.0" stroke-width="1" fill="none" opacity="0.20"/>
+<path d="M 1145.6 2050.5 V 2141.7 H 1074.7 V 2250.7 H 1149.8 V 2405.2 H 1262.7 V 2519.1" stroke-width="0.85" opacity="0.25"/>
+<circle cx="1145.6" cy="2050.5" r="8.0" stroke-width="1" fill="none" opacity="0.21"/>
+<circle cx="1074.7" cy="2141.7" r="8.0" stroke-width="1" fill="none" opacity="0.21"/>
+<circle cx="1145.6" cy="2141.7" r="8.0" stroke-width="1" fill="none" opacity="0.21"/>
+<path d="M 1419.3 1526.5 V 1666.6 H 1510.0 V 1817.4 H 1510.0 V 1886.0 H 1465.8 V 2028.7 H 1388.1 V 2117.3 H 1510.0 V 2242.3" stroke-width="0.85" opacity="0.28"/>
+<circle cx="1388.1" cy="2028.7" r="3.0" stroke-width="1" fill="none" opacity="0.24"/>
+</g>
+</svg>
